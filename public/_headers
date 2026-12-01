@@ -1,3 +1,12 @@
+# The site sets its own security headers; Cloudflare's zone-wide "Add security
+# headers" Managed Transform is off because its X-Frame-Options: SAMEORIGIN also
+# hit archivos.fundacionjd10.com and blocked the document viewer's iframe.
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
 # Build assets (/_astro/*) keep the Pages default (revalidate on every use). A
 # long "immutable" cache let the edge keep a copy of the home page served for a
 # script requested mid-deploy, which broke the header until purged.
